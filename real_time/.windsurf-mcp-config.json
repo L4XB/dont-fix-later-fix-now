@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "terraform-security": {
+            "command": "node",
+            "args": [
+                "build/index.js"
+            ],
+            "env": {},
+            "description": "Real-time Terraform security feedback server"
+        }
+    }
+}

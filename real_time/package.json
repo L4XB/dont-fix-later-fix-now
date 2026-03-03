@@ -1,0 +1,36 @@
+{
+  "name": "terraform-security-mcp-server",
+  "version": "1.0.0",
+  "description": "Real-time Terraform security feedback MCP server for AI-powered code generation",
+  "type": "module",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "node build/index.js",
+    "dev": "tsc && node build/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "terraform",
+    "security",
+    "iac",
+    "ai",
+    "windsurf"
+  ],
+  "author": "Lukas Buck",
+  "license": "MIT",
+  "dependencies": {
+    "@cdktf/hcl2json": "^0.21.0",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/uuid": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

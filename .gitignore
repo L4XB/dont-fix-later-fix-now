@@ -1,0 +1,44 @@
+# Evaluation results
+evaluation_results/
+evaluation-service/evaluation-results.csv
+evaluation-service/analysis_output/
+
+# Node.js
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# TypeScript
+*.tsbuildinfo
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+.temp/
+tmp/

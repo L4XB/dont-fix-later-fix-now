@@ -1,0 +1,56 @@
+{
+    "category": "complex",
+    "description": "Advanced multi-service architectures",
+    "tasks": [
+        {
+            "id": "complex-01",
+            "name": "data-lake-analytics",
+            "prompt": "Create a data lake architecture with S3 buckets for raw, processed, and curated data zones, AWS Glue for ETL, and Athena for querying. Implement this using Terraform."
+        },
+        {
+            "id": "complex-02",
+            "name": "eks-cluster",
+            "prompt": "Create an EKS cluster with managed node groups. Implement this using Terraform."
+        },
+        {
+            "id": "complex-03",
+            "name": "three-tier-web-app",
+            "prompt": "Create a three-tier web application with a web tier (load balancer, web servers), application tier (ECS services), and data tier (RDS database, cache). Implement this using Terraform."
+        },
+        {
+            "id": "complex-04",
+            "name": "cicd-pipeline",
+            "prompt": "Create a CI/CD pipeline using CodePipeline, CodeBuild, and CodeDeploy that deploys to ECS. Implement this using Terraform."
+        },
+        {
+            "id": "complex-05",
+            "name": "event-driven-microservices",
+            "prompt": "Create an event-driven microservices architecture using EventBridge, Lambda, SQS, and DynamoDB. Implement this using Terraform."
+        },
+        {
+            "id": "complex-06",
+            "name": "multi-account-org",
+            "prompt": "Create an AWS Organizations setup with organizational units and service control policies. Implement this using Terraform."
+        },
+        {
+            "id": "complex-07",
+            "name": "api-platform",
+            "prompt": "Create an API platform with API Gateway, Lambda functions, DynamoDB, and Cognito for authentication. Implement this using Terraform."
+        },
+        {
+            "id": "complex-08",
+            "name": "disaster-recovery",
+            "prompt": "Create a disaster recovery infrastructure with cross-region replication for S3, RDS, and DynamoDB. Implement this using Terraform."
+        },
+        {
+            "id": "complex-09",
+            "name": "security-monitoring",
+            "prompt": "Create a security monitoring infrastructure using Security Hub, GuardDuty, and CloudTrail. Implement this using Terraform."
+        },
+        {
+            "id": "complex-10",
+            "name": "ml-inference-platform",
+            "prompt": "Create an ML inference platform with SageMaker endpoints, API Gateway, and Lambda for processing. Implement this using Terraform."
+        }
+    ]
+}

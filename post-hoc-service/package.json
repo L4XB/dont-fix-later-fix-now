@@ -1,0 +1,32 @@
+{
+    "name": "post-hoc-service",
+    "version": "1.0.0",
+    "description": "Post-hoc IaC security scanner - generates reports for manual LLM fixing",
+    "type": "module",
+    "main": "build/index.js",
+    "scripts": {
+        "build": "tsc",
+        "clean": "rm -rf build",
+        "rebuild": "npm run clean && npm run build",
+        "scan": "node build/index.js scan",
+        "report": "node build/index.js report",
+        "dev": "tsc && node build/index.js"
+    },
+    "keywords": [
+        "terraform",
+        "security",
+        "iac",
+        "post-hoc",
+        "evaluation"
+    ],
+    "author": "Lukas Buck",
+    "license": "MIT",
+    "dependencies": {},
+    "devDependencies": {
+        "@types/node": "^22.10.2",
+        "typescript": "^5.7.2"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

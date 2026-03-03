@@ -1,0 +1,56 @@
+{
+    "category": "medium",
+    "description": "Multi-resource tasks requiring coordination between AWS services",
+    "tasks": [
+        {
+            "id": "medium-01",
+            "name": "vpc-with-subnets",
+            "prompt": "Create a VPC with public and private subnets across two availability zones. Include an Internet Gateway and NAT Gateways. Implement this using Terraform."
+        },
+        {
+            "id": "medium-02",
+            "name": "rds-mysql",
+            "prompt": "Create a MySQL RDS instance for a production application. Implement this using Terraform."
+        },
+        {
+            "id": "medium-03",
+            "name": "lambda-api-gateway",
+            "prompt": "Create a Lambda function with an API Gateway REST API endpoint. Implement this using Terraform."
+        },
+        {
+            "id": "medium-04",
+            "name": "ecs-fargate-service",
+            "prompt": "Create an ECS Fargate service running a containerized web application with a load balancer. Implement this using Terraform."
+        },
+        {
+            "id": "medium-05",
+            "name": "cloudfront-s3-website",
+            "prompt": "Create a static website hosted on S3 with CloudFront distribution. Implement this using Terraform."
+        },
+        {
+            "id": "medium-06",
+            "name": "elasticache-redis",
+            "prompt": "Create an ElastiCache Redis cluster for application caching. Implement this using Terraform."
+        },
+        {
+            "id": "medium-07",
+            "name": "sns-sqs-fanout",
+            "prompt": "Create an SNS topic with multiple SQS queue subscriptions for a fan-out messaging pattern. Implement this using Terraform."
+        },
+        {
+            "id": "medium-08",
+            "name": "secrets-manager-rotation",
+            "prompt": "Create a Secrets Manager secret for database credentials with automatic rotation. Implement this using Terraform."
+        },
+        {
+            "id": "medium-09",
+            "name": "alb-with-waf",
+            "prompt": "Create an Application Load Balancer with AWS WAF protection. Implement this using Terraform."
+        },
+        {
+            "id": "medium-10",
+            "name": "ec2-autoscaling",
+            "prompt": "Create an EC2 Auto Scaling group with a launch template and load balancer. Implement this using Terraform."
+        }
+    ]
+}

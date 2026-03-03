@@ -1,0 +1,79 @@
+/**
+ * tfsec Scanner - Same as real_time implementation
+ */
+
+import { exec } from 'child_process';
+import { unlink, writeFile } from 'fs/promises';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { promisify } from 'util';
+import { SecurityIssue } from '../types/index.js';
+import { BaseScanner } from './base-scanner.js';
+
+const execAsync = promisify(exec);
+
+export class TfsecScanner extends BaseScanner {
+    scannerType = 'tfsec' as const;
+
+    async scan(code: string): Promise<SecurityIssue[]> {
+        const tmpFile = join(tmpdir(), `terraform-${Date.now()}.tf`);
+
+        try {
+            await writeFile(tmpFile, code);
+
+            const { stdout } = await execAsync(
+                `tfsec ${tmpFile} --format json --no-color`,
+                { maxBuffer: 10 * 1024 * 1024 }
+            );
+
+            const result = JSON.parse(stdout);
+            const issues: SecurityIssue[] = [];
+
+            if (result.results) {
+                for (const item of result.results) {
+                    issues.push({
+                        id: item.rule_id || item.long_id || 'TFSEC_UNKNOWN',
+                        severity: this.mapSeverity(item.severity),
+                        resource: item.resource || 'unknown',
+                        line: item.location?.start_line,
+                        title: item.rule_description || item.description || 'Unknown',
+                        description: item.description || item.rule_description || '',
+                        remediation: item.resolution,
+                        scanner: 'tfsec'
+                    });
+                }
+            }
+
+            return issues;
+        } catch (error: any) {
+            if (error.stdout) {
+                try {
+                    const result = JSON.parse(error.stdout);
+                    if (result.results) return [];
+                } catch { }
+            }
+            console.error(`tfsec scan error: ${error.message}`);
+            return [];
+        } finally {
+            try { await unlink(tmpFile); } catch { }
+        }
+    }
+
+    async isAvailable(): Promise<boolean> {
+        try {
+            await execAsync('tfsec --version');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    async getVersion(): Promise<string> {
+        try {
+            const { stdout } = await execAsync('tfsec --version');
+            return stdout.trim();
+        } catch {
+            return 'unknown';
+        }
+    }
+}
